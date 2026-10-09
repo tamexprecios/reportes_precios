@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, send_file, jsonify
 from database import ejecutar_sql_desde_archivo
-from convertidores import cargar_convertidores
+from convertidores import (cargar_convertidores,cargar_convertidores_desnudo)
 import os
 from services import thw_service
 import numpy as np
@@ -1971,8 +1971,50 @@ def cargar_ponderados_compra():
         "Condulac Cal. 12 Compra",
         "Kobrex Desc. Pond. Compra",
         "Kobrex Cal. 12 Compra",
-        "Serie 8000 Desc. Pond. Compra"
+        "Serie 8000 Desc. Pond. Compra",
+        "Costo Pond. Desnudo"
     ]
+
+    return df
+
+def cargar_convertidores_desnudo():
+
+    BASE_DIR = os.path.abspath(
+        os.path.join(
+            os.path.dirname(__file__),
+            "..",
+            ".."
+        )
+    )
+
+    ruta_excel = os.path.join(
+        BASE_DIR,
+        "CONVERTIDORES",
+        "CONVERTIDORES DESNUDO.xlsx"
+    )
+
+    df = pd.read_excel(
+        ruta_excel
+    )
+
+    # NORMALIZAR COLUMNAS EXCEL
+    df.columns = [
+        "item_no",
+        "KG/M"
+    ]
+
+    # NORMALIZAR ARTÍCULO
+    df["item_no"] = (
+        df["item_no"]
+        .astype(str)
+        .str.strip()
+    )
+
+    # NORMALIZAR KG/M
+    df["KG/M"] = pd.to_numeric(
+        df["KG/M"],
+        errors="coerce"
+    ).fillna(0)
 
     return df
 
@@ -2005,12 +2047,16 @@ def aplicar_ponderado_compra_excel(
     fila["condulac_costo"] = registro.iloc[2]
     fila["kobrex_costo"] = registro.iloc[4]
     fila["serie8000_costo"] = registro.iloc[6]
+    fila["costo_pond_kg_oc"] = registro.iloc[7]
 
     # CAL. 12 COMPRA # 
 
     fila["cal12_condulac_costo"] = registro.iloc[3]
     fila["cal12_kobrex_costo"] = registro.iloc[5]
-    
+
+    # COSTO PONDERADO DESNUDO #
+
+    fila["costo_pond_kg_oc"] = registro.iloc[7]
 
 @dashboard.route("/resumen", methods=["GET", "POST"])
 def resumen():
@@ -2037,6 +2083,20 @@ def resumen():
 
     # CONVERTIDORES #
     convertidores = cargar_convertidores()
+    
+    # CONVERTIDORES DESNUDO #
+    convertidores_desnudo = cargar_convertidores_desnudo()
+
+    convertidores_desnudo["item_no"] = (
+        convertidores_desnudo["item_no"]
+        .astype(str)
+        .str.strip()
+    )
+
+    convertidores_desnudo["KG/M"] = pd.to_numeric(
+        convertidores_desnudo["KG/M"],
+        errors="coerce"
+    ).fillna(0)
 
     # PONDERADOS COMPRA EXCEL #
     ponderados_compra = cargar_ponderados_compra()
@@ -2055,6 +2115,13 @@ def resumen():
         "sql",
         "backup_sql",
         "DESNUDO.sql"
+    )
+
+    ruta_desnudo_compra = os.path.join(
+        BASE_DIR,
+        "sql",
+        "backup_sql",
+        "DESNUDO_COMPRA.sql"
     )
 
     ruta_serie = os.path.join(
@@ -2105,8 +2172,13 @@ def resumen():
         if df is None or df.empty:
             return 0
 
-        costo_mxn = pd.to_numeric(
-            df["Costo MXN"],
+        descuento = pd.to_numeric(
+            df["DescuentoLinea"],
+            errors="coerce"
+        ).fillna(0)
+
+        costo = pd.to_numeric(
+            df["Costo"],
             errors="coerce"
         ).fillna(0)
 
@@ -2116,21 +2188,94 @@ def resumen():
         ).fillna(0)
 
         importe_bruto = (
-            costo_mxn *
-            cantidad
+            costo * cantidad
         ).sum()
-
-        importe_neto = pd.to_numeric(
-            df["ImporteMXN"],
-            errors="coerce"
-        ).fillna(0).sum()
 
         if importe_bruto == 0:
             return 0
 
-        return 1 - (
-            importe_neto /
-            importe_bruto
+        importe_descuento = (
+            costo *
+            cantidad *
+            descuento / 100
+        ).sum()
+
+        return importe_descuento / importe_bruto
+
+    def calcular_costo_pond_kg_oc(
+        df_oc,
+        convertidores_desnudo
+    ):
+
+        if df_oc is None or df_oc.empty:
+            return 0
+
+        # NORMALIZAR ARTÍCULO OC
+        df_oc = df_oc.copy()
+
+        df_oc["Artículo"] = (
+            df_oc["Artículo"]
+            .astype(str)
+            .str.strip()
+        )
+
+        # NORMALIZAR CONVERTIDORES
+        convertidores = convertidores_desnudo.copy()
+
+        convertidores["item_no"] = (
+            convertidores["item_no"]
+            .astype(str)
+            .str.strip()
+        )
+
+        # NUMÉRICOS
+        df_oc["Cantidad"] = pd.to_numeric(
+            df_oc["Cantidad"],
+            errors="coerce"
+        ).fillna(0)
+
+        df_oc["Costo MXN"] = pd.to_numeric(
+            df_oc["Costo MXN"],
+            errors="coerce"
+        ).fillna(0)
+
+        convertidores["KG/M"] = pd.to_numeric(
+            convertidores["KG/M"],
+            errors="coerce"
+        ).fillna(0)
+
+        # RELACIONAR ARTÍCULO CON CONVERTIDOR
+        df_oc = df_oc.merge(
+            convertidores[
+                ["item_no", "KG/M"]
+            ],
+            left_on="Artículo",
+            right_on="item_no",
+            how="left"
+        )
+
+        # LOS ARTÍCULOS SIN CONVERTIDOR
+        # NO APORTAN KG
+        df_oc["KG/M"] = df_oc["KG/M"].fillna(0)
+
+        # IMPORTE TOTAL A COSTO
+        importe_total = (
+            df_oc["Cantidad"] *
+            df_oc["Costo MXN"]
+        ).sum()
+
+        # KG TOTALES
+        kg_total = (
+            df_oc["Cantidad"] *
+            df_oc["KG/M"]
+        ).sum()
+
+        if kg_total == 0:
+            return 0
+
+        return (
+            importe_total /
+            kg_total
         )
 
     def calcular_cal12_costo(df, descuento_ponderado, aplicar_pp=False):
@@ -2201,6 +2346,7 @@ def resumen():
             "cal12_kobrex": 0,
             "ton_kobrex": 0,
 
+            "costo_pond_kg_oc": 0,
             "desnudo": 0,
             "cal12_desnudo": 0,
 
@@ -2314,10 +2460,32 @@ def resumen():
                 df_marca
             )
     
-    def procesar_desnudo(fila, df_desnudo):
+    def procesar_desnudo(fila,df_desnudo,convertidores_desnudo):
         
         if df_desnudo is None or df_desnudo.empty:
             return
+
+        df_desnudo = df_desnudo.copy()
+
+        df_desnudo["Articulo"] = (
+            df_desnudo["Articulo"]
+            .astype(str)
+            .str.strip()
+        )
+
+        df_desnudo = df_desnudo.merge(
+            convertidores_desnudo[
+                ["item_no", "KG/M"]
+            ],
+            left_on="Articulo",
+            right_on="item_no",
+            how="left"
+        )
+
+        df_desnudo["KG/M"] = pd.to_numeric(
+            df_desnudo["KG/M"],
+            errors="coerce"
+        ).fillna(0)
         
         kg = 0
         importe = 0
@@ -2341,6 +2509,20 @@ def resumen():
             fila["cal12_desnudo"] = (
             fila["desnudo"] / 33.33
             )
+
+    def procesar_desnudo_compra(
+        fila,
+        df_desnudo_compra,
+        convertidores_desnudo
+    ):
+
+        if df_desnudo_compra is None or df_desnudo_compra.empty:
+            return
+
+        fila["costo_pond_kg_oc"] = calcular_costo_pond_kg_oc(
+            df_desnudo_compra,
+            convertidores_desnudo
+        )
 
     def procesar_serie8000(fila, df_serie):
 
@@ -2460,6 +2642,19 @@ def resumen():
 
         return df_thw_compra
 
+    def cargar_desnudo_compra_rango(fecha_inicio, fecha_fin):
+    
+        df_desnudo_compra = ejecutar_sql_desde_archivo(
+            ruta_desnudo_compra,
+            {
+                "fecha_inicio": fecha_inicio,
+                "fecha_fin": fecha_fin,
+                "extra_filters": ""
+            }
+        )
+    
+        return df_desnudo_compra
+    
 
     def cargar_serie_compra_rango(fecha_inicio, fecha_fin):
 
@@ -2491,6 +2686,15 @@ def resumen():
     hoy = date.today()
     anio_actual = hoy.year
 
+    # FECHA MÁXIMA PARA PONDERADO ACTUAL #
+    fecha_corte = hoy - timedelta(days=1)
+
+    fecha_inicio_historico = date(
+    anio_actual,
+    1,
+    1
+)
+
     fecha_inicio_historico = date(
     anio_actual,
     1,
@@ -2517,6 +2721,11 @@ def resumen():
         fecha_fin
     )
 
+    df_desnudo_compra_rango = cargar_desnudo_compra_rango(
+        fecha_inicio_historico,
+        fecha_fin
+    )
+
     df_serie_compra_rango = cargar_serie_compra_rango(
         fecha_inicio_historico,
         fecha_fin
@@ -2536,6 +2745,10 @@ def resumen():
 
     df_thw_compra_rango = preparar_fecha(
         df_thw_compra_rango
+    )
+
+    df_desnudo_compra_rango = preparar_fecha(
+        df_desnudo_compra_rango
     )
     
     df_serie_compra_rango = preparar_fecha(
@@ -2615,7 +2828,8 @@ def resumen():
     
             procesar_desnudo(
                 fila_mes,
-                desnudo_mes
+                desnudo_mes,
+                convertidores_desnudo
             )
     
             procesar_serie8000(
@@ -2626,7 +2840,7 @@ def resumen():
             meses_resumen.append(fila_mes)
 
     
-    while fecha_actual <= fecha_final:
+    while fecha_actual <= min(fecha_final, fecha_corte):
 
         # OMITIR DOMINGOS #
         if fecha_actual.weekday() == 6:
@@ -2656,6 +2870,7 @@ def resumen():
             "cal12_kobrex": 0,
             "ton_kobrex": 0,
 
+            "costo_pond_kg_oc": 0,    
             "desnudo": 0,
             "cal12_desnudo": 0,
 
@@ -2687,6 +2902,15 @@ def resumen():
         thw_compra_dia = df_thw_compra_rango[
             df_thw_compra_rango["FechaEmision"] == fecha_comparacion
         ]
+
+        desnudo_compra_dia = df_desnudo_compra_rango[
+            df_desnudo_compra_rango["FechaEmision"] == fecha_comparacion
+        ]
+
+        fila["costo_pond_kg_oc"] = calcular_costo_pond_kg_oc(
+            desnudo_compra_dia,
+        convertidores_desnudo
+        )
 
         serie_compra_dia = df_serie_compra_rango[
             df_serie_compra_rango["FechaEmision"] == fecha_comparacion
@@ -2734,7 +2958,15 @@ def resumen():
         # DESNUDO #
         procesar_desnudo(
             fila,
-            desnudo_dia 
+            desnudo_dia,
+            convertidores_desnudo
+        )
+
+        # DESNUDO COMPRA #
+        procesar_desnudo_compra(
+            fila,
+            desnudo_compra_dia,
+            convertidores_desnudo
         )
 
         # SERIE 8000 #
@@ -2778,6 +3010,7 @@ def resumen():
     "cal12_kobrex": 0,
     "ton_kobrex": 0,
 
+    "costo_pond_kg_oc": 0,
     "desnudo": 0,
     "cal12_desnudo": 0,
 
@@ -2795,27 +3028,32 @@ def resumen():
     # DATOS DEL MES ACTUAL #
     thw_mes_actual = df_thw_rango[
         (df_thw_rango["FechaEmision"] >= primer_dia_mes_actual) &
-        (df_thw_rango["FechaEmision"] <= hoy)
+        (df_thw_rango["FechaEmision"] <= fecha_corte)
     ]
 
     desnudo_mes_actual = df_desnudo_rango[
         (df_desnudo_rango["FechaEmision"] >= primer_dia_mes_actual) &
-        (df_desnudo_rango["FechaEmision"] <= hoy)
+        (df_desnudo_rango["FechaEmision"] <= fecha_corte)
     ]
 
     serie_mes_actual = df_serie_rango[
         (df_serie_rango["FechaEmision"] >= primer_dia_mes_actual) &
-        (df_serie_rango["FechaEmision"] <= hoy)
+        (df_serie_rango["FechaEmision"] <= fecha_corte)
     ]
 
     thw_compra_mes_actual = df_thw_compra_rango[
         (df_thw_compra_rango["FechaEmision"] >= primer_dia_mes_actual) &
-        (df_thw_compra_rango["FechaEmision"] <= hoy)
+        (df_thw_compra_rango["FechaEmision"] <= fecha_corte)
+    ]
+
+    desnudo_compra_mes_actual = df_desnudo_compra_rango[
+        (df_desnudo_compra_rango["FechaEmision"] >= primer_dia_mes_actual) &
+        (df_desnudo_compra_rango["FechaEmision"] <= fecha_corte)
     ]
 
     serie_compra_mes_actual = df_serie_compra_rango[
         (df_serie_compra_rango["FechaEmision"] >= primer_dia_mes_actual) &
-        (df_serie_compra_rango["FechaEmision"] <= hoy)
+        (df_serie_compra_rango["FechaEmision"] <= fecha_corte)
     ]
     
     # CALCULAR GENERAL #
@@ -2827,6 +3065,11 @@ def resumen():
     procesar_thw_compra(
         fila_general,
         thw_compra_mes_actual
+    )
+
+    fila_general["costo_pond_kg_oc"] = calcular_costo_pond_kg_oc(
+        desnudo_compra_mes_actual,
+        convertidores_desnudo
     )
 
     # CAL. 12 COSTO - PONDERADO ACTUAL #
@@ -2859,9 +3102,16 @@ def resumen():
  
     procesar_desnudo(
         fila_general,
-        desnudo_mes_actual
+        desnudo_mes_actual,
+        convertidores_desnudo
     )
 
+    procesar_desnudo_compra(
+        fila_general,
+        desnudo_compra_mes_actual,
+        convertidores_desnudo
+    )
+    
     procesar_serie8000(
         fila_general,
         serie_mes_actual
@@ -3163,7 +3413,6 @@ def descargar_desnudo():
     # PROCESAR REPORTE CALIBRE #
     for col in ["Cantidad", "ImporteVenta", "PBxCantidad", "PrecioBase"]:
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
-
 
     df["PrecioPromedio"] = df.apply(
         lambda x:

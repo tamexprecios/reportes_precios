@@ -1,330 +1,459 @@
-    .titulo-dashboard {
-        color: #002B5B;
-        font-weight: 800;
-    }
+.titulo-dashboard {
+    color: #002B5B;
+    font-weight: 800;
+}
 
+.btn-cable {
+    background-color: #0B3A6E;
+    border-color: #0B3A6E;
+    color: white;
+}
 
-    .btn-cable {
-        background-color: #0B3A6E;
-        border-color: #0B3A6E;
-        color: white;
-    }
+.btn-cable:hover {
+    background-color: #0B3A6E;
+    border-color: #0B3A6E;
+    color: white;
+}
 
+.btn-resumen {
+    background-color: #90C2E7;
+    border-color: #90C2E7;
+    color: black;
+}
 
-    .btn-cable:hover {
-        background-color: #0B3A6E;
-        border-color: #0B3A6E;
-        color: white;
-    }
+.btn-resumen:hover {
+    background-color: #90C2E7;
+    border-color: #90C2E7;
+    color: black;
+}
 
+/* =========================================================
+   KPI DESCUENTO PONDERADO
+   ========================================================= */
 
-    .btn-resumen {
-        background-color: #90C2E7;
-        border-color: #90C2E7;
-        color: black;
-    }
+.kpi-card {
+    background-color: #0B3A6E;
+    color: white;
+    border: none;
+    border-radius: 12px;
+}
 
+.kpi-tuberia {
+    width: 50%;
+    margin-left: auto;
+}
 
-    .btn-resumen:hover {
-        background-color: #90C2E7;
-        border-color: #90C2E7;
-        color: black;
-    }
+.kpi-card .titulo {
+    font-size: 0.80rem;
+    opacity: .85;
+    margin-bottom: 2px;
+}
 
-    /* KPI DESCUENTO PONDERADO */
-    .kpi-card{
-        background-color:#0B3A6E;
-        color:white;
-        border:none;
-        border-radius:12px;
-    }
+.kpi-card .subtitulo {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
 
-    .kpi-tuberia {
-        width: 50%;
-        margin-left: auto;
-    }
+.kpi-card .valor {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0;
+}
 
-    .kpi-card .titulo{
-        font-size:0.80rem;
-        opacity:.85;
-        margin-bottom:2px;
-    }
+.btn-excel {
+    background-color: #198754;
+    border-color: #198754;
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+}
 
-    .kpi-card .subtitulo{
-        font-size:1rem;
-        font-weight:600;
-        margin-bottom:6px;
-    }
+.btn-excel:hover {
+    background-color: #157347;
+    border-color: #146c43;
+    color: white;
+}
 
-    .kpi-card .valor{
-        font-size:1.6rem;
-        font-weight:700;
-        line-height:1.1;
-        margin-bottom:0;
-    }
+.titulo-cable {
+    font-style: italic;
+    text-transform: uppercase;
+}
 
-    .btn-excel{
-        background-color:#198754;
-        border-color:#198754;
-        color:white;
-        font-weight:600;
-        white-space: nowrap;
-    }
+/* =========================================================
+   TABLA THW
+   ========================================================= */
 
-    .btn-excel:hover{
-        background-color:#157347;
-        border-color:#146c43;
-        color:white;
-    }
+.tabla-thw th {
+    text-align: center;
+    vertical-align: middle;
+}
 
-    .titulo-cable{
-        font-style: italic;
-        text-transform: uppercase;
-    }
+.tabla-thw td {
+    text-align: center;
+    vertical-align: middle;
+}
 
-    /*TABLA THW */
-    .tabla-thw th{
-        text-align: center;
-        vertical-align: middle;
-    }
+/* TABLA THW - COLOR DEFAULT */
 
-    .tabla-thw td{
-        text-align: center;
-        vertical-align: middle;
-    }
-    
-    /* TABLA THW - COLOR DEFAULT */
-    .tabla-thw-default {
+.tabla-thw-default {
     background-color: #0B3A6E !important;
     color: white !important;
-    }
+}
 
-
-    .tabla-thw-default th,
-    .tabla-thw-default td {
+.tabla-thw-default th,
+.tabla-thw-default td {
     background-color: #0B3A6E !important;
     color: white !important;
-    }
+}
 
-    /* COLORES POR MARCA */
-    .tabla-condumex {
-        background-color:#F77F00 !important;
-        color:white !important;
-    }
+/* =========================================================
+   COLORES POR MARCA
+   ========================================================= */
 
+.tabla-condumex {
+    background-color: #F77F00 !important;
+    color: white !important;
+}
 
-    .tabla-condulac {
-        background-color:#168551 !important;
-        color:white !important;
-    }
+.tabla-condulac {
+    background-color: #168551 !important;
+    color: white !important;
+}
 
+.tabla-kobrex {
+    background-color: #E71D36 !important;
+    color: white !important;
+}
 
-    .tabla-kobrex {
-        background-color:#E71D36 !important;
-        color:white !important;
-    }
+/* COLORES DINÁMICOS POR MARCA */
 
-    /* COLORES DINÁMICOS POR MARCA */
-    .tabla-condumex th,
-    .tabla-condumex td {
-        background-color: #F77F00 !important;
-        color: white !important;
-    }
+.tabla-condumex th,
+.tabla-condumex td {
+    background-color: #F77F00 !important;
+    color: white !important;
+}
 
+.tabla-condulac th,
+.tabla-condulac td {
+    background-color: #168551 !important;
+    color: white !important;
+}
 
-    .tabla-condulac th,
-    .tabla-condulac td {
-        background-color: #168551 !important;
-        color: white !important;
-    }
+.tabla-kobrex th,
+.tabla-kobrex td {
+    background-color: #E71D36 !important;
+    color: white !important;
+}
 
+/* =========================================================
+   KPI SERIE 8000
+   ========================================================= */
 
-    .tabla-kobrex th,
-    .tabla-kobrex td {
-        background-color: #E71D36 !important;
-        color: white !important;
-    }
+.kpi-serie8000 {
+    min-height: 80px;
+}
 
+.kpi-body-serie8000 {
+    padding: 8px !important;
+}
 
-    .kpi-serie8000 {
-        min-height: 80px;
-    }
+.kpi-serie8000 .titulo {
+    font-size: 0.75rem;
+}
 
+.kpi-serie8000 .valor {
+    font-size: 1.2rem;
+}
 
-    .kpi-body-serie8000 {
-        padding: 8px !important;
-    }
+.kpi-serie8000-mini {
+    min-height: 40px !important;
+}
 
+.kpi-serie8000-mini .card-body {
+    padding: 4px !important;
+}
 
-    .kpi-serie8000 .titulo {
-        font-size: 0.75rem;
-    }
+.kpi-serie8000-mini .titulo {
+    font-size: 0.55rem;
+    margin-bottom: 2px;
+}
 
+.kpi-serie8000-mini .valor {
+    font-size: 0.9rem;
+}
 
-    .kpi-serie8000 .valor {
-        font-size: 1.2rem;
-    }
+/* =========================================================
+   TABLA RESUMEN
+   ========================================================= */
 
-    .kpi-serie8000-mini {
-        min-height: 40px !important;
-    }
+.tabla-resumen {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+}
 
+/* ENCABEZADOS */
 
-    .kpi-serie8000-mini .card-body {
-        padding: 4px !important;
-    }
+.tabla-resumen th {
+    text-align: center;
+    vertical-align: middle;
 
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
 
-    .kpi-serie8000-mini .titulo {
-        font-size: 0.55rem;
-        margin-bottom: 2px;
-    }
+    padding: 5px 3px !important;
 
+    line-height: 1.05;
+    font-size: 0.70rem;
 
-    .kpi-serie8000-mini .valor {
-        font-size: 0.9rem;
-    }
+    height: auto;
+}
 
-    /* TABLA RESUMEN */
-    .tabla-resumen th,
-    .tabla-resumen td {
-        text-align:center;
-        vertical-align:middle;
-        font-size:0.95rem;
-    }
+/* CELDAS */
 
+.tabla-resumen td {
+    text-align: center;
+    vertical-align: middle;
 
-    /* CONDUMEX */
-    .resumen-condumex {
-        background-color:#F77F00 !important;
-        color:white !important;
-    }
+    white-space: normal;
+    overflow-wrap: break-word;
 
+    padding: 4px 3px !important;
 
-    /* CONDULAC */
-    .resumen-condulac {
-        background-color:#168551 !important;
-        color:white !important;
-    }
+    line-height: 1.1;
+    font-size: 0.72rem;
+}
 
+/* =========================================================
+   COLORES TABLA RESUMEN
+   ========================================================= */
 
-    /* KOBREX */
-    .resumen-kobrex {
-        background-color:#E71D36 !important;
-        color:white !important;
-    }
+.resumen-condumex {
+    background-color: #F77F00 !important;
+    color: white !important;
+}
 
+.resumen-condulac {
+    background-color: #168551 !important;
+    color: white !important;
+}
 
-    /* DESNUDO */
-    .resumen-desnudo {
-        background-color:#B87333 !important;
-        color:white !important;
-    }
+.resumen-kobrex {
+    background-color: #E71D36 !important;
+    color: white !important;
+}
 
+.resumen-desnudo {
+    background-color: #B87333 !important;
+    color: white !important;
+}
 
-    /* SERIE 8000 */
-    .resumen-serie8000 {
-        background-color:black !important;
-        color:white !important;
-    }
+.resumen-serie8000 {
+    background-color: black !important;
+    color: white !important;
+}
 
-    .resumen-fecha{
-        background-color:#002B5B !important;
-        color:white !important;
-    }
+.resumen-fecha {
+    background-color: #002B5B !important;
+    color: white !important;
+}
 
-    /* KPI XLP */
-    .kpi-xlp {
-        width:50%;
-    }
+/* =========================================================
+   ANCHOS ESPECÍFICOS DE LAS 21 COLUMNAS
+   ========================================================= */
 
-    /* AJUSTE DASHBOARD RESUMEN */
-    .resumen-card {
-        width: 140%;
-        max-width: 2000px;
-        margin-left: -20%;
-    }
+/* MES */
 
+.tabla-resumen th.resumen-fecha,
+.tabla-resumen td:first-child {
+    width: 5%;
+}
 
-    /* TABLA RESUMEN AMPLIADA */
+/* CONDUMEX - 4 COLUMNAS */
+
+.tabla-resumen th.resumen-condumex,
+.tabla-resumen td:nth-child(2),
+.tabla-resumen td:nth-child(3),
+.tabla-resumen td:nth-child(4),
+.tabla-resumen td:nth-child(5) {
+    width: 5.3%;
+}
+
+/* CONDULAC - 5 COLUMNAS */
+
+.tabla-resumen th.resumen-condulac,
+.tabla-resumen td:nth-child(6),
+.tabla-resumen td:nth-child(7),
+.tabla-resumen td:nth-child(8),
+.tabla-resumen td:nth-child(9),
+.tabla-resumen td:nth-child(10) {
+    width: 5.1%;
+}
+
+/* KOBREX - 5 COLUMNAS */
+
+.tabla-resumen th.resumen-kobrex,
+.tabla-resumen td:nth-child(11),
+.tabla-resumen td:nth-child(12),
+.tabla-resumen td:nth-child(13),
+.tabla-resumen td:nth-child(14),
+.tabla-resumen td:nth-child(15) {
+    width: 5.1%;
+}
+
+/* DESNUDO - 2 COLUMNAS */
+
+.tabla-resumen th.resumen-desnudo,
+.tabla-resumen td:nth-child(16),
+.tabla-resumen td:nth-child(17) {
+    width: 5.5%;
+}
+
+/* SERIE 8000 - 3 COLUMNAS */
+
+.tabla-resumen th.resumen-serie8000,
+.tabla-resumen td:nth-child(18),
+.tabla-resumen td:nth-child(19),
+.tabla-resumen td:nth-child(20) {
+    width: 5.5%;
+}
+
+/* =========================================================
+   CONTENEDOR DE LA TABLA
+   ========================================================= */
+
+.tabla-resumen-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+
+/* =========================================================
+   TARJETA RESUMEN
+   ========================================================= */
+
+.resumen-card {
+    width: 135%;
+    max-width: 2200px;
+    margin-left: -17.5%;
+}
+
+/* ESPACIO INTERNO DE LA FICHA */
+
+.resumen-card .card-body {
+    padding: 20px;
+}
+
+/* =========================================================
+   KPI XLP
+   ========================================================= */
+
+.kpi-xlp {
+    width: 50%;
+}
+
+/* =========================================================
+   HISTÓRICO DROPDOWN
+   ========================================================= */
+
+.historico-dropdown {
+    position: relative;
+}
+
+.historico-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    height: 38px;
+    padding: 8px 12px;
+}
+
+.historico-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.historico-opciones {
+    position: absolute;
+    background: white;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 10px;
+    width: 220px;
+    z-index: 1000;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.historico-opciones label {
+    padding: 5px;
+    cursor: pointer;
+}
+
+.historico-opciones label:hover {
+    background-color: #f1f1f1;
+}
+
+/* =========================================================
+   ENCABEZADO XLP
+   ========================================================= */
+
+.encabezado-xlp {
+    background-color: #0B3A6E !important;
+    color: white !important;
+}
+
+.encabezado-xlp th {
+    background-color: #0B3A6E !important;
+    color: white !important;
+    border-color: #0B3A6E !important;
+}
+
+/* =========================================================
+   AJUSTE PARA PANTALLAS GRANDES
+   ========================================================= */
+
+@media (min-width: 1400px) {
+
     .tabla-resumen {
-        width:100%;
-        min-width: 1600px;
-        font-size:0.95rem;
+        font-size: 0.74rem;
     }
 
     .tabla-resumen th {
-        white-space: normal;
-        padding: 10px 14px !important;
-        line-height: 1.15;
-        max-width: 150px;
+        font-size: 0.72rem;
     }
-
 
     .tabla-resumen td {
-        white-space: nowrap;
-        padding: 8px 12px !important;
+        font-size: 0.74rem;
+    }
+}
+
+/* =========================================================
+   AJUSTE PARA PANTALLAS MÁS PEQUEÑAS
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .resumen-card {
+        width: 100%;
+        margin-left: 0;
     }
 
-    .tabla-resumen-container {
-        overflow-x:visible;
+    .tabla-resumen {
+        font-size: 0.65rem;
     }
 
-    /* ESPACIO INTERNO DE LA FICHA */
-    .resumen-card .card-body {
-        padding:25px;
+    .tabla-resumen th {
+        font-size: 0.62rem;
+        padding: 4px 2px !important;
     }
 
-    .historico-dropdown {
-        position: relative;
+    .tabla-resumen td {
+        font-size: 0.65rem;
+        padding: 3px 2px !important;
     }
+}
 
-
-    .historico-dropdown summary {
-        list-style: none;
-        cursor: pointer;
-        height: 38px;
-        padding: 8px 12px;
-    }
-
-
-    .historico-dropdown summary::-webkit-details-marker {
-        display: none;
-    }
-
-
-    .historico-opciones {
-        position: absolute;
-        background: white;
-        border: 1px solid #ced4da;
-        border-radius: 5px;
-        padding: 10px;
-        width: 220px;
-        z-index: 1000;
-        max-height: 250px;
-        overflow-y: auto;
-
-    }
-
-
-    .historico-opciones label {
-        padding: 5px;
-        cursor: pointer;
-
-    }
-
-
-    .historico-opciones label:hover {
-        background-color: #f1f1f1;
-
-    }
-    .encabezado-xlp{
-        background-color:#0B3A6E !important;
-        color:white !important;
-    }
-
-    .encabezado-xlp th{
-        background-color:#0B3A6E !important;
-        color:white !important;
-        border-color:#0B3A6E !important;
-    }

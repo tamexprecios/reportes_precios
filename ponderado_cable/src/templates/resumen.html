@@ -4,9 +4,7 @@
 Resumen
 {% endblock %}
 
-
 {% block contenido %}
-
 
 <div class="card shadow resumen-card">
 
@@ -115,7 +113,11 @@ Toneladas
 </th>
 
 <th class="resumen-desnudo">
-Desnudo
+Desnudo Costo Pond. KG
+</th>
+
+<th class="resumen-desnudo">
+Desnudo Venta KG
 </th>
 
 <th class="resumen-desnudo">
@@ -138,7 +140,6 @@ Toneladas
 </tr>
 
 </thead>
-
 
 <tbody>
 
@@ -220,6 +221,12 @@ Toneladas
 
     <td>
 
+        ${{ "{:,.2f}".format(fila.costo_pond_kg_oc) }}
+
+    </td>
+
+    <td>
+
         ${{ "{:,.2f}".format(fila.desnudo) }}
 
     </td>
@@ -255,7 +262,6 @@ Toneladas
 </tbody>
 
 </table>
-
 
 </div>
 
@@ -337,7 +343,11 @@ Ponderado Actual
     </th>
 
     <th class="resumen-desnudo">
-        Desnudo
+        Desnudo Costo Pond. KG
+    </th>
+
+    <th class="resumen-desnudo">
+        Desnudo Venta KG
     </th>
 
     <th class="resumen-desnudo">
@@ -356,7 +366,6 @@ Ponderado Actual
         Toneladas
     </th>
     
-
 </tr>
 
 </thead>
@@ -416,7 +425,6 @@ ${{ "{:,.2f}".format(fila.cal12_condulac) }}
     {{ "{:.2f}".format(fila.cal12_kobrex_costo) }}
 </td>
 
-
 <td>
 {{ "{:.2%}".format(fila.kobrex) }}
 </td>
@@ -427,6 +435,10 @@ ${{ "{:,.2f}".format(fila.cal12_kobrex) }}
 
 <td>
 {{ "{:,.3f}".format(fila.ton_kobrex) }}
+</td>
+
+<td>
+${{ "{:,.2f}".format(fila.costo_pond_kg_oc) }}
 </td>
 
 <td>
