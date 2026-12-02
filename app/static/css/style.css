@@ -1,0 +1,570 @@
+/* Estilos generales del Dashboard */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Franja superior azul corporativa expandida para alojar el logo y los títulos */
+.top-header {
+    width: 100%;
+    background-color: #00216D;
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+/* Contenedor de títulos dentro de la franja azul */
+.header-titles {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título principal: Negrita, cursiva y blanco */
+.header-titles h2 {
+    margin: 0 0 4px 0;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* Subtítulo: Cursiva y blanco con menor opacidad para jerarquía */
+.header-titles .subtitle {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* Estilo para el logo a la derecha de la franja */
+.top-header img {
+    height: 100%;
+    max-height: 70px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Contenedor principal del contenido */
+.main-container {
+    padding: 25px 30px;
+}
+
+/* Contenedor de la barra de filtros (organizados de izquierda a derecha en 6 columnas) */
+.filters-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+/* Grupo individual de cada filtro */
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #00216D;
+    margin-bottom: 6px;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 8px 10px;
+    border: 1px solid #ccd1d9;
+    border-radius: 4px;
+    font-size: 13px;
+    background-color: #fff;
+    color: #333;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: #00216D;
+    box-shadow: 0 0 3px rgba(0, 33, 109, 0.25);
+}
+
+/* Contenedor compacto de Período (Años y Meses juntos y centrados) */
+.period-bar-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center; /* Centra ambos bloques en la pantalla */
+    gap: 35px;               /* Distancia moderada y ordenada entre el año y los meses */
+    background-color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.period-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.period-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #00216D;
+    margin-right: 4px;
+}
+
+/* Botones segmentados (estilo pestaña limpia) */
+.seg-btn {
+    background-color: #f4f6f9;
+    color: #444;
+    border: 1px solid #d1d8e0;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.seg-btn:hover {
+    background-color: #e2e8f0;
+    border-color: #00216D;
+}
+
+.seg-btn.active {
+    background-color: #00216D;
+    color: #ffffff;
+    border-color: #00216D;
+    font-weight: 600;
+}
+
+/* Contenedor de la tabla principal */
+.table-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Mantiene los bordes redondeados limpios */
+    margin-bottom: 30px;
+}
+
+/* Estructura de la tabla */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+/* Cabecera de la tabla */
+.data-table th {
+    background-color: #00216D;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 14px;
+    white-space: nowrap;
+}
+
+/* Celdas del cuerpo */
+.data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #333;
+}
+
+/* Efecto hover en filas para facilitar la lectura */
+.data-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Fila cuando no hay datos */
+.data-table .no-data {
+    text-align: center;
+    color: #718096;
+    padding: 25px;
+    font-style: italic;
+}
+
+/* Alineaciones específicas para columnas numéricas */
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Etiquetas o badges sutiles para el Estatus de Back Order */
+.badge-backorder {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    background-color: #fed7d7;
+    color: #9b2c2c;
+}
+
+/* Estilos para la Tabla Matricial Jerárquica (Estilo Power BI) */
+.matrix-row-client {
+    background-color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.matrix-row-client:hover {
+    background-color: #edf2f7 !important;
+}
+
+/* Nivel 2: Pedidos (Ligeramente sombreado y con sangría) */
+.matrix-row-order {
+    background-color: #f8fafc;
+    font-weight: 500;
+    cursor: pointer;
+    display: none; /* Oculto por defecto hasta expandir el cliente */
+}
+
+/* Nivel 3: Partidas / Artículos (Mismo estilo visual base y hover que Pedidos) */
+#matrix-tbody tr.matrix-row-item {
+    background-color: #f8fafc;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#matrix-tbody tr.matrix-row-item:hover,
+#matrix-tbody tr.matrix-row-item.partida-selected {
+    background-color: #e2e8f0 !important;
+}
+
+.matrix-row-order:hover {
+    background-color: #e2e8f0 !important;
+}
+
+.indent-level-2 {
+    padding-left: 32px !important;
+    color: #00216D;
+}
+
+/* Nivel 3: Partidas / Artículos (Mayor sangría y texto más sutil) */
+.matrix-row-item {
+    background-color: #fdfdfe;
+    font-size: 12.5px;
+    color: #4a5568;
+    display: none; /* Oculto por defecto hasta expandir el pedido */
+}
+
+.indent-level-3 {
+    padding-left: 56px !important;
+}
+
+/* Icono indicador de despliegue (+ / -) */
+.toggle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    background-color: #e2e8f0;
+    color: #00216D;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 12px;
+    user-select: none;
+}
+
+.matrix-row-client.expanded .toggle-icon,
+.matrix-row-order.expanded .toggle-icon {
+    background-color: #00216D;
+    color: #ffffff;
+}
+
+.kpi-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background-color: #ffffff;
+    border-top: 4px solid #00216D;
+    border-radius: 6px;
+    padding: 12px 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 75px;
+    min-width: 0;
+}
+
+.kpi-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #555555;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+    line-height: 1.25;
+}
+
+/* Valor numérico principal o texto destacado */
+.kpi-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: #00216D;
+}
+
+.kpi-value--compact {
+    font-size: 14px;
+}
+
+.badge-estatus {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.badge-estatus--revisar {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.badge-estatus--anticipo {
+    background-color: #fef9c3;
+    color: #854d0e;
+    border: 1px solid #fde047;
+}
+
+.badge-estatus--urgente {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.multi-select-group {
+    position: relative;
+}
+
+.multi-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.multi-select-trigger {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.multi-select-trigger::after {
+    content: "▾";
+    margin-left: 8px;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.multi-select-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 220px;
+    width: 100%;
+    max-height: 240px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    padding: 4px 0;
+}
+
+.multi-select-menu .multi-select-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.multi-select-menu .multi-select-option:hover {
+    background: #f1f5f9;
+}
+
+.multi-select-menu .multi-select-option input[type="checkbox"] {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    max-width: 15px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+.multi-select-menu .multi-select-option span {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.period-bar-container.period-split-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.period-controls-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 280px;
+}
+
+.partida-abc-box {
+    flex: 0 0 auto;
+}
+
+.partida-abc-table {
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 0.9rem;
+    min-width: 310px;
+}
+
+.partida-abc-table th {
+    background-color: #163b63;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 6px 14px;
+    border: 1px solid #94a3b8;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.partida-abc-table td {
+    background-color: #ffffff;
+    color: #111827;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid #94a3b8;
+    text-align: center;
+    min-height: 28px;
+}
+
+.table-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-excel-download {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: 1px solid #15803d;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-excel-download:hover {
+    background-color: #15803d;
+}
+
+.btn-excel-download:active {
+    background-color: #166534;
+}
+
+.hierarchy-guide {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.th-hierarchy-action {
+    text-align: left;
+}
+
+.table-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-excel-download {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: 1px solid #15803d;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-excel-download:hover {
+    background-color: #15803d;
+}
+
+.btn-excel-download:active {
+    background-color: #166534;
+}
+
+.hierarchy-guide {
+    white-space: nowrap;
+}

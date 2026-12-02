@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Back Order</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Franja superior azul corporativa con títulos a la izquierda y logo a la derecha -->
+    <header class="top-header">
+        <div class="header-titles">
+            <h2>Back Order Cable</h2>
+            <p class="subtitle">Análisis de Back Order por cliente, pedido y partida</p>
+        </div>
+        <img src="{{ url_for('static', filename='img/TAMEX_PNG.png') }}" alt="TAMEX_PNG">
+    </header>
+
+    <!-- Contenido del Dashboard -->
+    <div class="main-container">
+
+        <!-- BARRA DE 6 FILTROS (De izquierda a derecha) -->
+        <div class="filters-container">
+            <!-- 1. Filtro de Mov ID -->
+            <div class="filter-group">
+                <label for="mov_id_input">Mov ID</label>
+                <input type="text" id="mov_id_input" list="mov_id_list" placeholder="Buscar o seleccionar...">
+                <datalist id="mov_id_list"></datalist>
+            </div>
+
+            <!-- 2. Filtro de Gerente Regional -->
+            <div class="filter-group">
+                <label for="gerente_select">Gerente Regional</label>
+                <select id="gerente_select">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <!-- 3. Filtro de Sucursal -->
+            <div class="filter-group multi-select-group" id="sucursal_multiselect">
+                <label for="sucursal_dropdown_btn">Sucursal</label>
+                <div class="multi-select-wrapper">
+                    <button type="button" id="sucursal_dropdown_btn" class="multi-select-trigger" aria-expanded="false">
+                        <span id="sucursal_dropdown_label">Todas</span>
+                    </button>
+                    <div id="sucursal_dropdown_menu" class="multi-select-menu" hidden>
+                        <div id="sucursal_options_list" class="multi-select-options"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Filtro de Marca -->
+            <div class="filter-group">
+                <label for="marca_select">Marca</label>
+                <select id="marca_select">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+
+            <!-- 5. Filtro de Canal del Agente -->
+            <div class="filter-group">
+                <label for="canal_select">Canal del Agente</label>
+                <select id="canal_select">
+                    <option value="">Todos</option>
+                    <option value="MAYOREO">Mayoreo</option>
+                    <option value="MOSTRADOR">Mostrador</option>
+                </select>
+            </div>
+
+            <!-- 6. Filtro de Artículo -->
+            <div class="filter-group">
+                <label for="articulo_select">Artículo</label>
+                <select id="articulo_select">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <!-- Botón para limpiar filtros -->
+            <div class="filter-group filter-actions">
+                <button type="button" id="btn_limpiar_filtros" class="btn-limpiar-filtros">
+                    Limpiar filtros
+                </button>
+            </div>
+        </div>
+
+        <!-- BARRA DE AÑO Y MES (IZQUIERDA) + CUADRO DE PARTIDA (DERECHA) -->
+        <div class="period-bar-container period-split-row">
+            <div class="period-controls-left">
+                <div class="period-group" id="year-selector">
+                    <span class="period-label">Año:</span>
+                    <button type="button" class="seg-btn active" data-year="ALL">Todos</button>
+                </div>
+
+                <div class="period-group" id="month-selector">
+                    <span class="period-label">Mes:</span>
+                    <button type="button" class="seg-btn active" data-month="ALL">Todos</button>
+                    <button type="button" class="seg-btn" data-month="1">Ene</button>
+                    <button type="button" class="seg-btn" data-month="2">Feb</button>
+                    <button type="button" class="seg-btn" data-month="3">Mar</button>
+                    <button type="button" class="seg-btn" data-month="4">Abr</button>
+                    <button type="button" class="seg-btn" data-month="5">May</button>
+                    <button type="button" class="seg-btn" data-month="6">Jun</button>
+                    <button type="button" class="seg-btn" data-month="7">Jul</button>
+                    <button type="button" class="seg-btn" data-month="8">Ago</button>
+                    <button type="button" class="seg-btn" data-month="9">Sep</button>
+                    <button type="button" class="seg-btn" data-month="10">Oct</button>
+                    <button type="button" class="seg-btn" data-month="11">Nov</button>
+                    <button type="button" class="seg-btn" data-month="12">Dic</button>
+                </div>
+            </div>
+
+            <div class="partida-abc-box" id="partida_abc_box" aria-live="polite">
+                <table class="partida-abc-table">
+                    <thead>
+                        <tr>
+                            <th>ABC Gral</th>
+                            <th>ABC Suc</th>
+                            <th>OC Relacionada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="abc_gral_val">-</td>
+                            <td id="abc_suc_val">-</td>
+                            <td id="oc_relacionada_val">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6 ETIQUETAS / TARJETAS KPI DISTRIBUIDAS A LO LARGO DEL ANCHO -->
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <span class="kpi-title">Importe Total</span>
+                <span class="kpi-value" id="kpi-importe">$0.00</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-title">Anticipo</span>
+                <span class="kpi-value" id="kpi-anticipo">$0.00</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-title">Sucursal Principal</span>
+                <span class="kpi-value kpi-value--compact" id="kpi-sucursal">-</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-title">Gerente Regional</span>
+                <span class="kpi-value kpi-value--compact" id="kpi-gerente">-</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-title">Ped. con Back Order</span>
+                <span class="kpi-value" id="kpi-pedidos">0 Pedidos</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-title">Prom. Días Back Order</span>
+                <span class="kpi-value" id="kpi-dias">0.0 Días</span>
+            </div>
+            
+            <div class="kpi-card">
+                <span class="kpi-title">Pedidos Eliminados (vs. 10 de noviembre)</span>
+                <span class="kpi-value" id="kpi-pedidos-eliminados">0 Pedidos</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-title">Reducción Importe (vs. 10 de noviembre)</span>
+                <span class="kpi-value" id="kpi-reduccion-importe">$0.00</span>
+            </div>
+        
+        </div>
+
+        <!-- TABLA MATRICIAL JERÁRQUICA (CLIENTE -> PEDIDO -> PARTIDAS) -->
+        <div class="table-container">
+            <table class="data-table" id="matrix-table">
+                <thead>
+                    <tr>
+                        <th class="th-hierarchy-action">
+                            <div class="table-header-actions">
+                                <button type="button" id="btn_descargar_excel" class="btn-excel-download">
+                                    Descargar
+                                </button>
+                                <span class="hierarchy-guide">Cliente / Pedido / Partida</span>
+                            </div>
+                        </th>
+                        <th class="text-center">Núm. Cliente</th>
+                        <th class="text-center">Fecha Emisión</th>
+                        <th>Sucursal</th>
+                        <th class="text-right">Cantidad</th>
+                        <th class="text-right">Importe Total</th>
+                        <th class="text-right">Anticipo Crédito</th>
+                        <th class="text-right">% Anticipo</th>
+                        <th>Observaciones</th>
+                        <th class="text-center">Estatus Back Order</th>
+                        <th class="text-center">Días Back Order</th>
+                    </tr>
+                </thead>
+                <tbody id="matrix-tbody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
